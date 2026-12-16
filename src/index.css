@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  /* PillPal exact design tokens from lib/core/theme/app_colors.dart */
+  --color-pp-primary: #00796B;
+  --color-pp-primary-dark: #4DB6AC;
+  --color-pp-dark-teal: #005F54;
+  --color-pp-light-teal: #E0F2EF;
+  --color-pp-pastel-mint: #EAF5F2;
+  --color-pp-pale-teal: #F1F9F8;
+  --color-pp-bg: #F6FAFA;
+  --color-pp-navy: #0B2A3C;
+  --color-pp-secondary: #5A6A70;
+  --color-pp-outline: #C9D8D6;
+  --color-pp-success: #2E9B6F;
+  --color-pp-success-soft: #E3F4EC;
+  --color-pp-warning: #E5A93D;
+  --color-pp-warning-soft: #FDF3DC;
+
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #F6FAFA;
+    color: #0B2A3C;
+    overflow-x: hidden;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.glossy-nav {
+  background: rgba(246, 250, 250, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Luminous bright teal-aqua glass band (inspired by the reference's bright blue slides) */
+.luminous-teal-band {
+  background:
+    radial-gradient(circle at 14% 18%, rgba(255, 255, 255, 0.24), transparent 36%),
+    radial-gradient(circle at 86% 82%, rgba(224, 242, 239, 0.28), transparent 42%),
+    linear-gradient(135deg, #2FA395 0%, #00796B 52%, #005F54 100%);
+}
+
+.soft-aqua-wash {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(77, 182, 172, 0.16), transparent 42%),
+    radial-gradient(circle at 12% 88%, rgba(224, 242, 239, 0.85), transparent 48%),
+    linear-gradient(180deg, #F6FAFA 0%, #EAF5F2 100%);
+}
+
+.glass-pill-card {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
