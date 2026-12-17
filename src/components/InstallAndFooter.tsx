@@ -1,6 +1,14 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { CheckCircle2, Download, ExternalLink, Info } from 'lucide-react';
+import {
+  CheckCircle2,
+  Download,
+  ExternalLink,
+  Github,
+  Info,
+  Mail,
+  ShieldCheck,
+} from 'lucide-react';
 import { INSTALL_STEPS } from '../data/pillpalData';
 import { RELEASES_PAGE_URL, type ReleaseInfo } from '../hooks/useLatestRelease';
 
@@ -13,11 +21,11 @@ export function InstallAndFooter({ release }: InstallAndFooterProps) {
 
   return (
     <>
-      <section id="install" className="py-20">
+      <section id="install" className="soft-aqua-wash py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <div className="text-center">
             <span className="font-editorial text-4xl font-bold text-[#00796B] sm:text-5xl">
-              chapter 05.
+              chapter 04.
             </span>
             <p className="mt-2 text-sm font-semibold text-[#0B2A3C]">
               Android APK Installation &amp; Download
@@ -36,8 +44,8 @@ export function InstallAndFooter({ release }: InstallAndFooterProps) {
                   whileHover={{ y: -3 }}
                   className={`flex flex-col justify-between rounded-3xl border p-6 text-left transition ${
                     selected
-                      ? 'border-[#00796B] bg-[#EAF5F2]/80 shadow-md shadow-[#00796B]/10'
-                      : 'border-[#C9D8D6]/80 bg-white hover:border-[#00796B]/50'
+                      ? 'border-[#00796B] bg-white shadow-md shadow-[#00796B]/10'
+                      : 'border-white/90 bg-white/80 hover:bg-white'
                   }`}
                 >
                   <div>
@@ -63,7 +71,7 @@ export function InstallAndFooter({ release }: InstallAndFooterProps) {
                     </p>
                   </div>
 
-                  <p className="mt-4 flex items-start gap-1.5 rounded-2xl bg-white/85 p-3 text-[11px] font-medium text-[#005F54]">
+                  <p className="mt-4 flex items-start gap-1.5 rounded-2xl bg-[#F6FAFA] p-3 text-[11px] font-medium text-[#005F54]">
                     <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#00796B]" />
                     <span>{item.tip}</span>
                   </p>
@@ -85,8 +93,7 @@ export function InstallAndFooter({ release }: InstallAndFooterProps) {
               Download PillPal for Android
             </h3>
             <p className="mx-auto mt-2.5 max-w-lg text-sm text-[#E0F2EF]/90">
-              Direct signed APK download via GitHub Releases. Requires Android
-              8.0 or higher.
+              Direct Android APK download. Requires Android 8.0 or higher.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
@@ -127,20 +134,129 @@ export function InstallAndFooter({ release }: InstallAndFooterProps) {
         </div>
       </section>
 
-      <footer className="border-t border-[#C9D8D6]/70 bg-white py-10">
-        <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6">
-          <div>
-            <span className="font-editorial text-xl font-bold text-[#00796B]">
-              pillpal
-            </span>
-            <p className="mt-1 max-w-lg text-xs text-[#5A6A70]">
-              Research &amp; evaluation medication-management prototype. Does
-              not provide medical advice or replace clinical care.
-            </p>
+      {/* Sleek Floating Rounded Dark Footer (inspired by Bienes reference) */}
+      <footer className="bg-[#F6FAFA] px-4 py-10 sm:px-6 sm:py-14">
+        <div className="mx-auto max-w-6xl rounded-[2rem] bg-[#101918] px-8 py-12 text-[#E8F0EE] shadow-2xl shadow-[#0B2A3C]/15 sm:px-12 sm:py-14">
+          <div className="grid gap-10 md:grid-cols-12">
+            {/* Left column: Brand + Bio + 4 Circular Icon Buttons */}
+            <div className="md:col-span-5">
+              <a
+                href="#cover"
+                className="font-editorial text-2xl font-bold tracking-tight text-white"
+              >
+                pillpal<sup className="ml-0.5 font-sans text-[10px] font-medium text-[#4DB6AC]">TM</sup>
+              </a>
+              <p className="mt-4 max-w-xs text-xs leading-relaxed text-[#B7C9C8]">
+                A calm medication management and CareSync companion built for
+                research and evaluation—helping patients and families stay in
+                sync every day.
+              </p>
+
+              {/* Circular white icon buttons (exact visual accent from reference) */}
+              <div className="mt-6 flex items-center gap-3">
+                <a
+                  href={release.hasLiveRelease ? release.downloadUrl : '#download'}
+                  download={release.hasLiveRelease ? 'pillpal.apk' : undefined}
+                  aria-label="Download APK"
+                  title="Download pillpal.apk"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#101918] transition hover:scale-105 hover:bg-[#4DB6AC]"
+                >
+                  <Download className="h-4 w-4" />
+                </a>
+                <a
+                  href={RELEASES_PAGE_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="GitHub Releases"
+                  title="GitHub Releases"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#101918] transition hover:scale-105 hover:bg-[#4DB6AC]"
+                >
+                  <Github className="h-4 w-4" />
+                </a>
+                <a
+                  href="#caresync"
+                  aria-label="CareSync Privacy"
+                  title="CareSync Privacy"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#101918] transition hover:scale-105 hover:bg-[#4DB6AC]"
+                >
+                  <ShieldCheck className="h-4 w-4" />
+                </a>
+                <a
+                  href="mailto:stephanieacostales@iskolarngbayan.pup.edu.ph"
+                  aria-label="Contact"
+                  title="Contact"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#101918] transition hover:scale-105 hover:bg-[#4DB6AC]"
+                >
+                  <Mail className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
+
+            {/* Middle column: Quick Links */}
+            <div className="md:col-span-3 md:col-start-7">
+              <h3 className="text-xs font-semibold tracking-wide text-white">
+                Quick links
+              </h3>
+              <ul className="mt-4 space-y-2.5 text-xs text-[#B7C9C8]">
+                <li>
+                  <a href="#cover" className="transition hover:text-[#4DB6AC]">
+                    Home
+                  </a>
+                </li>
+                <li>
+                  <a href="#overview" className="transition hover:text-[#4DB6AC]">
+                    Overview
+                  </a>
+                </li>
+                <li>
+                  <a href="#pillars" className="transition hover:text-[#4DB6AC]">
+                    How It Works
+                  </a>
+                </li>
+                <li>
+                  <a href="#caresync" className="transition hover:text-[#4DB6AC]">
+                    CareSync
+                  </a>
+                </li>
+                <li>
+                  <a href="#install" className="transition hover:text-[#4DB6AC]">
+                    Install Guide
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* Right column: Release & Contact */}
+            <div className="md:col-span-3">
+              <h3 className="text-xs font-semibold tracking-wide text-white">
+                Release &amp; Contact
+              </h3>
+              <div className="mt-4 space-y-3 text-xs leading-relaxed text-[#B7C9C8]">
+                <p>
+                  Android APK · {release.version}
+                  {release.assetSizeMb ? ` (${release.assetSizeMb})` : ''}
+                  <br />
+                  Requires Android 8.0+
+                </p>
+                <p>
+                  <a
+                    href="mailto:stephanieacostales@iskolarngbayan.pup.edu.ph"
+                    className="break-all transition hover:text-[#4DB6AC]"
+                  >
+                    stephanieacostales@iskolarngbayan.pup.edu.ph
+                  </a>
+                </p>
+                <p className="text-[11px] text-[#B7C9C8]/75">
+                  Research prototype only — does not provide medical advice.
+                </p>
+              </div>
+            </div>
           </div>
-          <p className="text-xs text-[#5A6A70]">
-            &copy; {new Date().getFullYear()} PillPal · Vercel + GitHub Releases
-          </p>
+
+          <div className="mt-10 border-t border-white/10 pt-6 text-[11px] text-[#B7C9C8]/70 sm:flex sm:items-center sm:justify-between">
+            <p>&copy; {new Date().getFullYear()} PillPal. All rights reserved.</p>
+            <p className="mt-1 sm:mt-0">Hosted on Vercel · Releases via GitHub</p>
+          </div>
         </div>
       </footer>
     </>

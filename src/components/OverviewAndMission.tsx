@@ -1,39 +1,39 @@
 import { motion } from 'framer-motion';
-import { BellRing, CalendarClock, ShieldCheck, Sparkles } from 'lucide-react';
+import { BellRing, CalendarClock, HeartHandshake, Sparkles } from 'lucide-react';
 
 const HIGHLIGHTS = [
   {
     icon: CalendarClock,
-    title: 'Timezone-Safe Schedules',
-    desc: 'Daily, weekday, custom hour/day intervals, plus PRN safety caps.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Audited Dose Integrity',
-    desc: 'Immutable dose logs, transparent corrections, and auto stock sync.',
+    title: 'Never Miss a Dose',
+    desc: 'Set simple daily, weekly, or as-needed reminders that fit your real routine.',
   },
   {
     icon: BellRing,
-    title: 'CareSync Alerts',
-    desc: 'Patient-controlled missed-dose and low-refill push notifications.',
+    title: 'One-Tap Check-Ins',
+    desc: 'Mark medicines as taken in seconds, add quick notes, and fix mistakes anytime.',
+  },
+  {
+    icon: HeartHandshake,
+    title: 'Peace of Mind for Family',
+    desc: 'Share updates and low-supply alerts with family members or caregivers you trust.',
   },
 ];
 
 const GLASS_CARDS = [
   {
-    tag: 'For Patients',
-    title: 'Calm Daily Adherence',
-    body: 'Clear status chips for taken, late, skipped, and upcoming doses with quick note capture and refill reminders.',
+    tag: 'For You',
+    title: 'Stress-Free Daily Tracking',
+    body: 'See everything due today at a glance, jot down quick health notes, and get gentle reminders before your medicine runs out.',
   },
   {
-    tag: 'For Families',
-    title: 'Accountable CareSync',
-    body: 'Invitation-based sharing with 3 access modes, 8 granular permissions, instant pause/resume, and actor attribution.',
+    tag: 'For Loved Ones',
+    title: 'CareSync Family Sharing',
+    body: 'Invite a family member or caregiver, choose exactly what they can see or help with, and pause sharing anytime you want privacy.',
   },
   {
-    tag: 'Under the Hood',
-    title: 'Supabase + Firebase',
-    body: 'PostgreSQL row-level security, ledgered inventory tracking, Edge Function alert dispatch, and FCM push delivery.',
+    tag: 'Always Protected',
+    title: 'Private & Reliable Alerts',
+    body: 'Your medication list stays private to you and the people you approve, with timely reminders delivered straight to your phone.',
   },
 ];
 
@@ -53,15 +53,15 @@ export function OverviewAndMission() {
             chapter 01.
           </span>
           <p className="mt-2 text-sm font-semibold tracking-wide text-[#0B2A3C]">
-            Platform Overview &amp; Core Purpose
+            What PillPal Helps You Do
           </p>
         </motion.div>
 
-        {/* White rounded card with 3 dashed circles (exact Slide 3 of reference) */}
+        {/* White rounded card with 3 dashed circles */}
         <div className="rounded-[2rem] border border-[#C9D8D6]/80 bg-white p-8 shadow-lg shadow-[#00796B]/5 sm:p-10">
           <div className="mx-auto max-w-xl rounded-full bg-[#E0F2EF]/80 px-5 py-2 text-center text-xs font-semibold text-[#005F54]">
-            Built as a research &amp; evaluation prototype for reliable everyday
-            medication adherence
+            A calm, easy-to-use companion for keeping everyday medicines on
+            track
           </div>
 
           <div className="mt-8 grid gap-6 sm:grid-cols-3">
@@ -92,20 +92,20 @@ export function OverviewAndMission() {
           </div>
         </div>
 
-        {/* Luminous Teal-Aqua Glass Band with floating white cards (exact reference signature) */}
+        {/* Luminous Teal-Aqua Glass Band — warm, everyday copy */}
         <div className="luminous-teal-band rounded-[2rem] p-8 text-white shadow-xl shadow-[#005F54]/18 sm:p-10">
           <div className="grid items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold text-[#E0F2EF]">
                 <Sparkles className="h-3.5 w-3.5" />
-                Design Philosophy
+                Made for Everyday Care
               </span>
               <h2 className="mt-3 font-['Plus_Jakarta_Sans'] text-2xl font-extrabold leading-snug sm:text-3xl">
-                Clarity First, Clinical Reliability Underneath.
+                Simple for You, Reassuring for Your Family.
               </h2>
               <p className="mt-2.5 text-xs leading-relaxed text-[#E0F2EF]/90 sm:text-sm">
-                Every screen in PillPal balances calm readability with strict
-                server-side data safety.
+                Whether you&apos;re managing your own prescriptions or helping a
+                loved one, PillPal keeps everything clear and stress-free.
               </p>
             </div>
 

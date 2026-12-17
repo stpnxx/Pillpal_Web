@@ -4,7 +4,6 @@ import { ContentsIndex } from './components/ContentsIndex';
 import { OverviewAndMission } from './components/OverviewAndMission';
 import { FourPillarsHub } from './components/FourPillarsHub';
 import { CareSyncSection } from './components/CareSyncSection';
-import { MedicationFormsSection } from './components/MedicationFormsSection';
 import { InstallAndFooter } from './components/InstallAndFooter';
 import { useLatestRelease } from './hooks/useLatestRelease';
 
@@ -20,7 +19,6 @@ export function App() {
         <OverviewAndMission />
         <FourPillarsHub />
         <CareSyncSection />
-        <MedicationFormsSection />
         <InstallAndFooter release={release} />
       </main>
     </div>

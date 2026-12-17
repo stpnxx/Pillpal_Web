@@ -2,11 +2,10 @@ import { motion } from 'framer-motion';
 import { ChevronRight } from 'lucide-react';
 
 const CONTENTS_LIST = [
-  { num: '01', label: 'Platform Overview & Key Highlights', href: '#overview' },
-  { num: '02', label: '4-Pillar Architecture & Live Dose Preview', href: '#pillars' },
-  { num: '03', label: 'CareSync Modes & 8 Granular Permissions', href: '#caresync' },
-  { num: '04', label: '13 Supported Medication Forms', href: '#forms' },
-  { num: '05', label: '3-Step Android APK Install & Release', href: '#install' },
+  { num: '01', label: 'What PillPal Helps You Do', href: '#overview' },
+  { num: '02', label: 'How PillPal Works & Live Dose Preview', href: '#pillars' },
+  { num: '03', label: 'CareSync Family & Caregiver Sharing', href: '#caresync' },
+  { num: '04', label: '3-Step Android APK Install & Download', href: '#install' },
 ];
 
 export function ContentsIndex() {
@@ -14,7 +13,7 @@ export function ContentsIndex() {
     <section id="contents" className="soft-aqua-wash py-20 sm:py-24">
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <div className="grid items-center gap-10 rounded-[2rem] border border-white/90 bg-white/80 p-8 shadow-xl shadow-[#00796B]/6 backdrop-blur-md sm:p-12 lg:grid-cols-12">
-          {/* Left serif "contents" (exact Slide 2 layout) */}
+          {/* Left serif "contents" */}
           <motion.div
             initial={{ opacity: 0, x: -16 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -26,8 +25,8 @@ export function ContentsIndex() {
               contents
             </h2>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#5A6A70]">
-              Explore how PillPal organizes daily medications, enforces privacy
-              through CareSync, and deploys directly to Android.
+              See how PillPal keeps daily medicines simple, keeps loved ones in
+              the loop, and installs easily on Android.
             </p>
           </motion.div>
 
