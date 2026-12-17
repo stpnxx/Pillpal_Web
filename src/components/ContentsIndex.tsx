@@ -4,7 +4,7 @@ import { ChevronRight } from 'lucide-react';
 const CONTENTS_LIST = [
   { num: '01', label: 'What PillPal Helps You Do', href: '#overview' },
   { num: '02', label: 'How PillPal Works & Live Dose Preview', href: '#pillars' },
-  { num: '03', label: 'CareSync Family & Caregiver Sharing', href: '#caresync' },
+  { num: '03', label: 'CareSync Caregiver Sharing', href: '#caresync' },
   { num: '04', label: '3-Step Android APK Install & Download', href: '#install' },
 ];
 
@@ -25,8 +25,8 @@ export function ContentsIndex() {
               contents
             </h2>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#5A6A70]">
-              See how PillPal keeps daily medicines simple, keeps loved ones in
-              the loop, and installs easily on Android.
+              See how PillPal keeps daily medicines simple, keeps trusted
+              caregivers in the loop, and installs easily on Android.
             </p>
           </motion.div>
 

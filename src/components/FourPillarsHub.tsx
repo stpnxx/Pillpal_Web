@@ -10,64 +10,87 @@ import {
   Users,
 } from 'lucide-react';
 
-const PILLARS = [
+const FEATURES = [
   {
     id: 'schedule',
     num: '1',
     icon: CalendarClock,
-    title: 'Medication & Schedule Engine',
-    short: 'Daily, selected weekdays, custom intervals & PRN safety limits.',
+    title: 'Smart Medicine Schedules',
+    short: 'Daily, weekly, custom intervals, and as-needed reminders.',
     details:
-      'Supports 13 medication forms with structured strength and dose units. Generates patient-timezone schedules across daily, weekday, custom hourly/daily/weekly rules, plus as-needed (PRN) max-daily and minimum-interval limits.',
-    highlights: ['Timezone-aware horizon', 'PRN interval guards', 'Atomic schedule saves'],
+      'Set up tablets, capsules, syrups, inhalers, drops, and more with clear dosages. Schedule daily routines, specific weekdays, custom intervals, or as-needed medicines with safe daily limits.',
+    highlights: [
+      '13 medicine forms supported',
+      'Flexible daily & weekly plans',
+      'As-needed dose limits',
+    ],
   },
   {
     id: 'logging',
     num: '2',
     icon: ClipboardCheck,
-    title: 'Audited Dose Logging',
-    short: 'On-time, late, skipped, missed tracking with full correction trail.',
+    title: 'Easy Dose Check-Ins',
+    short: 'Log on-time, late, or skipped doses and fix mistakes anytime.',
     details:
-      'Every scheduled or PRN dose log is timestamped and preserved. Corrections record an audited entry and automatically reconcile inventory without overwriting original history.',
-    highlights: ['Immutable audit trail', 'Note editing', 'Auto missed-dose checks'],
+      'Tap once to record each dose as taken, late, or skipped, and add quick notes whenever needed. If you tap by mistake, you can easily update the record while keeping your history clear and accurate.',
+    highlights: ['One-tap logging', 'Quick dose notes', 'Easy mistake fixes'],
   },
   {
     id: 'caresync',
     num: '3',
     icon: Users,
-    title: 'CareSync Caregiver Network',
-    short: 'Invitation-based sharing with 3 access modes & instant pause.',
+    title: 'CareSync Caregiver Sharing',
+    short: 'Invite trusted caregivers with 3 access levels and instant pause.',
     details:
-      'Care recipients invite family or caregivers via secure codes and control 8 individual permissions. Every caregiver action is attributed by actor name and role.',
-    highlights: ['3 access modes', 'Pausable with auto-resume', 'FCM push alerts'],
+      'Invite licensed or personal caregivers using a secure code and pick exactly what they can see or help manage. Pause sharing anytime and always see who added or updated each medicine.',
+    highlights: ['3 access levels', 'Pause anytime', 'Clear activity history'],
   },
   {
     id: 'inventory',
     num: '4',
     icon: PackageCheck,
-    title: 'Inventory, Refills & Expenses',
-    short: 'Live remaining stock, refill alerts, and PHP expense tracking.',
+    title: 'Supply, Refills & Costs',
+    short: 'Track remaining supply, refill reminders, and medicine expenses.',
     details:
-      'Doses automatically deduct from remaining stock via a ledgered adjustment system. Low-stock thresholds trigger refill alerts and link seamlessly to PHP expense records.',
-    highlights: ['Ledgered stock adjustments', 'Refill thresholds', 'PHP expense records'],
+      'PillPal automatically updates your remaining supply as you log doses, reminds you before a medicine runs low, and keeps a simple record of your refills and medication costs in PHP.',
+    highlights: ['Auto supply tracking', 'Low-stock alerts', 'Simple expense log'],
   },
 ];
 
 type DoseStatus = 'upcoming' | 'taken';
 
 const DEMO_DOSES = [
-  { id: 'metformin', name: 'Metformin 500 mg', dose: '1 tablet · With breakfast', time: '08:00 AM', initial: 'taken' as DoseStatus },
-  { id: 'amlodipine', name: 'Amlodipine 5 mg', dose: '1 tablet · Midday', time: '12:30 PM', initial: 'upcoming' as DoseStatus },
-  { id: 'vitd', name: 'Vitamin D3 1000 IU', dose: '1 capsule · After dinner', time: '08:00 PM', initial: 'upcoming' as DoseStatus },
+  {
+    id: 'metformin',
+    name: 'Metformin 500 mg',
+    dose: '1 tablet · With breakfast',
+    time: '08:00 AM',
+    initial: 'taken' as DoseStatus,
+  },
+  {
+    id: 'amlodipine',
+    name: 'Amlodipine 5 mg',
+    dose: '1 tablet · Midday',
+    time: '12:30 PM',
+    initial: 'upcoming' as DoseStatus,
+  },
+  {
+    id: 'vitd',
+    name: 'Vitamin D3 1000 IU',
+    dose: '1 capsule · After dinner',
+    time: '08:00 PM',
+    initial: 'upcoming' as DoseStatus,
+  },
 ];
 
 export function FourPillarsHub() {
-  const [selected, setSelected] = useState(PILLARS[0].id);
+  const [selected, setSelected] = useState(FEATURES[0].id);
   const [doses, setDoses] = useState<Record<string, DoseStatus>>(() =>
     Object.fromEntries(DEMO_DOSES.map((d) => [d.id, d.initial]))
   );
 
-  const activePillar = PILLARS.find((p) => p.id === selected) ?? PILLARS[0];
+  const activeFeature =
+    FEATURES.find((p) => p.id === selected) ?? FEATURES[0];
   const takenCount = Object.values(doses).filter((s) => s === 'taken').length;
   const pct = Math.round((takenCount / DEMO_DOSES.length) * 100);
 
@@ -85,21 +108,21 @@ export function FourPillarsHub() {
             chapter 02.
           </span>
           <p className="mt-2 text-sm font-semibold text-[#0B2A3C]">
-            4-Pillar Architecture &amp; Interactive Dose Preview
+            How PillPal Works &amp; Interactive Dose Preview
           </p>
         </motion.div>
 
-        {/* Clean numbered 2x2 interactive grid (exact numbered card feel from reference) */}
+        {/* Clean numbered 2x2 interactive grid */}
         <div className="mt-10 grid gap-4 sm:grid-cols-2">
-          {PILLARS.map((pillar) => {
-            const Icon = pillar.icon;
-            const active = pillar.id === selected;
+          {FEATURES.map((feature) => {
+            const Icon = feature.icon;
+            const active = feature.id === selected;
             return (
               <motion.button
-                key={pillar.id}
+                key={feature.id}
                 type="button"
                 whileHover={{ y: -3 }}
-                onClick={() => setSelected(pillar.id)}
+                onClick={() => setSelected(feature.id)}
                 className={`flex items-start gap-4 rounded-3xl border p-5 text-left transition ${
                   active
                     ? 'border-[#00796B] bg-white shadow-lg shadow-[#00796B]/12'
@@ -113,17 +136,17 @@ export function FourPillarsHub() {
                       : 'bg-[#E0F2EF] text-[#005F54]'
                   }`}
                 >
-                  {pillar.num}
+                  {feature.num}
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
                     <h3 className="text-sm font-bold text-[#0B2A3C]">
-                      {pillar.title}
+                      {feature.title}
                     </h3>
                     <Icon className="h-4 w-4 shrink-0 text-[#00796B]" />
                   </div>
                   <p className="mt-1 text-xs leading-relaxed text-[#5A6A70]">
-                    {pillar.short}
+                    {feature.short}
                   </p>
                 </div>
               </motion.button>
@@ -131,28 +154,28 @@ export function FourPillarsHub() {
           })}
         </div>
 
-        {/* Active Pillar Spec + Interactive Dose Simulator */}
+        {/* Active Feature Details + Interactive Dose Simulator */}
         <div id="simulator" className="mt-6 grid gap-6 lg:grid-cols-12">
           <div className="rounded-3xl border border-white/90 bg-white p-6 shadow-md lg:col-span-7">
             <AnimatePresence mode="wait">
               <motion.div
-                key={activePillar.id}
+                key={activeFeature.id}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.22 }}
               >
                 <span className="inline-block rounded-full bg-[#E0F2EF] px-3 py-1 text-[11px] font-bold text-[#005F54]">
-                  Pillar 0{activePillar.num} Details
+                  Feature 0{activeFeature.num}
                 </span>
                 <h3 className="mt-3 text-xl font-bold text-[#0B2A3C]">
-                  {activePillar.title}
+                  {activeFeature.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#5A6A70]">
-                  {activePillar.details}
+                  {activeFeature.details}
                 </p>
                 <div className="mt-5 flex flex-wrap gap-2">
-                  {activePillar.highlights.map((h) => (
+                  {activeFeature.highlights.map((h) => (
                     <span
                       key={h}
                       className="inline-flex items-center gap-1.5 rounded-full bg-[#F1F9F8] px-3 py-1 text-xs font-semibold text-[#005F54]"

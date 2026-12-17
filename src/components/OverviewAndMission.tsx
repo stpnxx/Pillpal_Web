@@ -14,8 +14,8 @@ const HIGHLIGHTS = [
   },
   {
     icon: HeartHandshake,
-    title: 'Peace of Mind for Family',
-    desc: 'Share updates and low-supply alerts with family members or caregivers you trust.',
+    title: 'Trusted Caregiver Support',
+    desc: 'Share updates and low-supply alerts with licensed or personal caregivers you approve.',
   },
 ];
 
@@ -26,9 +26,9 @@ const GLASS_CARDS = [
     body: 'See everything due today at a glance, jot down quick health notes, and get gentle reminders before your medicine runs out.',
   },
   {
-    tag: 'For Loved Ones',
-    title: 'CareSync Family Sharing',
-    body: 'Invite a family member or caregiver, choose exactly what they can see or help with, and pause sharing anytime you want privacy.',
+    tag: 'For Caregivers',
+    title: 'CareSync Caregiver Sharing',
+    body: 'Invite a licensed or personal caregiver, choose exactly what they can see or help with, and pause sharing anytime you want privacy.',
   },
   {
     tag: 'Always Protected',
@@ -101,11 +101,12 @@ export function OverviewAndMission() {
                 Made for Everyday Care
               </span>
               <h2 className="mt-3 font-['Plus_Jakarta_Sans'] text-2xl font-extrabold leading-snug sm:text-3xl">
-                Simple for You, Reassuring for Your Family.
+                Simple for Patients, Clear for Caregivers.
               </h2>
               <p className="mt-2.5 text-xs leading-relaxed text-[#E0F2EF]/90 sm:text-sm">
-                Whether you&apos;re managing your own prescriptions or helping a
-                loved one, PillPal keeps everything clear and stress-free.
+                Whether you&apos;re managing your own prescriptions or
+                supporting a care recipient, PillPal keeps everything clear and
+                stress-free.
               </p>
             </div>
 

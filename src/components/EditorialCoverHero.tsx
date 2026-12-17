@@ -25,61 +25,52 @@ export function EditorialCoverHero({ release }: EditorialCoverHeroProps) {
       {/* Soft center veil to keep centered typography razor-sharp */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(246,250,250,0.68)_0%,rgba(246,250,250,0.22)_58%,transparent_100%)]" />
 
-      <div className="relative z-10 my-auto flex max-w-3xl flex-col items-center py-8">
-        <motion.span
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#00796B]/20 bg-white/80 px-4 py-1 text-[11px] font-semibold tracking-[0.14em] text-[#005F54] uppercase backdrop-blur-md"
-        >
-          Android Release {release.version} · Research Prototype
-        </motion.span>
-
-        {/* Centered Editorial Serif Display Title (exact "summer" cover style) */}
+      <div className="relative z-10 my-auto flex max-w-2xl flex-col items-center py-10">
+        {/* Centered Editorial Serif Display Title — pure breathing room above */}
         <motion.h1
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.65, delay: 0.08 }}
-          className="font-editorial text-7xl font-bold tracking-tight text-[#00796B] sm:text-8xl lg:text-[6.5rem] lg:leading-none"
+          transition={{ duration: 0.65 }}
+          className="font-editorial text-7xl font-bold tracking-tight text-[#00796B] sm:text-8xl lg:text-[6.75rem] lg:leading-none"
         >
           pillpal
         </motion.h1>
 
         <motion.p
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.16 }}
-          className="mt-4 font-['Plus_Jakarta_Sans'] text-xl font-bold tracking-tight text-[#0B2A3C] sm:text-2xl lg:text-3xl"
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="mt-4 font-['Plus_Jakarta_Sans'] text-lg font-semibold tracking-tight text-[#0B2A3C] sm:text-2xl"
         >
-          Smart Medication Management &amp; CareSync
+          Smart Medication &amp; Caregiver Coordination
         </motion.p>
 
-        {/* Signature outlined white pill tagline bar */}
+        {/* Single-line outlined white pill tagline (airy like reference) */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
+          initial={{ opacity: 0, scale: 0.97 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.55, delay: 0.24 }}
-          className="glass-pill-card mt-6 max-w-xl rounded-full border border-[#00796B]/35 px-6 py-3 shadow-lg shadow-[#00796B]/8 sm:px-8"
+          transition={{ duration: 0.55, delay: 0.18 }}
+          className="glass-pill-card mt-7 rounded-full border border-[#00796B]/30 px-7 py-2.5 shadow-sm shadow-[#00796B]/5"
         >
-          <p className="text-xs font-medium text-[#0B2A3C] sm:text-sm">
-            Structured schedules, audited dose logging, refill tracking, and
-            patient-controlled caregiver alerts—all in one calm Android app.
+          <p className="text-xs font-medium text-[#5A6A70] sm:text-sm">
+            Gentle dose reminders, refill tracking, and CareSync sharing in one
+            calm app.
           </p>
         </motion.div>
 
-        {/* Primary CTA + Explore */}
+        {/* Single primary CTA + subtle text explore link */}
         <motion.div
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.32 }}
-          className="mt-8 flex flex-wrap items-center justify-center gap-3.5"
+          transition={{ duration: 0.55, delay: 0.26 }}
+          className="mt-9 flex flex-wrap items-center justify-center gap-5"
         >
           <motion.a
             whileHover={{ y: -2, scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
             href={release.hasLiveRelease ? release.downloadUrl : '#download'}
             download={release.hasLiveRelease ? 'pillpal.apk' : undefined}
-            className="inline-flex items-center gap-2.5 rounded-full bg-[#00796B] px-7 py-3.5 text-sm font-semibold text-white shadow-xl shadow-[#00796B]/25 transition hover:bg-[#005F54]"
+            className="inline-flex items-center gap-2.5 rounded-full bg-[#00796B] px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-[#00796B]/20 transition hover:bg-[#005F54]"
           >
             <Download className="h-4 w-4" />
             <span>
@@ -91,23 +82,23 @@ export function EditorialCoverHero({ release }: EditorialCoverHeroProps) {
 
           <a
             href="#contents"
-            className="glass-pill-card inline-flex items-center gap-2 rounded-full border border-[#C9D8D6] px-6 py-3.5 text-sm font-semibold text-[#0B2A3C] transition hover:border-[#00796B] hover:text-[#00796B]"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#005F54] transition hover:text-[#00796B]"
           >
-            <span>Explore Contents</span>
+            <span>Explore</span>
             <ArrowDown className="h-4 w-4" />
           </a>
         </motion.div>
       </div>
 
-      {/* Subtle centered bottom metadata (just like the reference cover) */}
+      {/* Subtle centered bottom metadata */}
       <motion.p
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, delay: 0.4 }}
-        className="relative z-10 text-xs font-medium tracking-[0.14em] text-[#5A6A70] uppercase"
+        transition={{ duration: 0.8, delay: 0.35 }}
+        className="relative z-10 text-[11px] font-medium tracking-[0.16em] text-[#5A6A70] uppercase"
       >
-        2026 &nbsp;|&nbsp; PILLPAL CARE &nbsp;|&nbsp; ANDROID · SUPABASE ·
-        CARESYNC
+        2026 &nbsp;|&nbsp; PILLPAL &nbsp;|&nbsp; ANDROID APP · RESEARCH
+        PROTOTYPE
       </motion.p>
     </section>
   );

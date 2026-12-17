@@ -148,8 +148,8 @@ export function InstallAndFooter({ release }: InstallAndFooterProps) {
               </a>
               <p className="mt-4 max-w-xs text-xs leading-relaxed text-[#B7C9C8]">
                 A calm medication management and CareSync companion built for
-                research and evaluation—helping patients and families stay in
-                sync every day.
+                research and evaluation—helping care recipients and caregivers
+                stay in sync every day.
               </p>
 
               {/* Circular white icon buttons */}

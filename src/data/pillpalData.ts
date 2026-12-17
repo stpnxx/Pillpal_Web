@@ -21,9 +21,9 @@ export const CARESYNC_MODES: CareSyncMode[] = [
   {
     id: 'view_only',
     label: 'View Only',
-    tagline: 'Light visibility for family members',
+    tagline: 'Light visibility for trusted caregivers',
     description:
-      'Ideal when a family member simply needs to check the current medication list and schedule without receiving alerts or making changes.',
+      'Ideal when a caregiver simply needs to check the current medication list and schedule without receiving alerts or making changes.',
     permissions: [
       'View care recipient profile',
       'View medication schedule',
