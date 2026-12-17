@@ -134,9 +134,9 @@ export function InstallAndFooter({ release }: InstallAndFooterProps) {
         </div>
       </section>
 
-      {/* Sleek Floating Rounded Dark Footer (inspired by Bienes reference) */}
-      <footer className="bg-[#F6FAFA] px-4 py-10 sm:px-6 sm:py-14">
-        <div className="mx-auto max-w-6xl rounded-[2rem] bg-[#101918] px-8 py-12 text-[#E8F0EE] shadow-2xl shadow-[#0B2A3C]/15 sm:px-12 sm:py-14">
+      {/* Full-width edge-to-edge sleek dark footer */}
+      <footer className="w-full bg-[#101918] text-[#E8F0EE]">
+        <div className="mx-auto max-w-6xl px-6 py-14 sm:px-10 sm:py-16">
           <div className="grid gap-10 md:grid-cols-12">
             {/* Left column: Brand + Bio + 4 Circular Icon Buttons */}
             <div className="md:col-span-5">
@@ -152,7 +152,7 @@ export function InstallAndFooter({ release }: InstallAndFooterProps) {
                 sync every day.
               </p>
 
-              {/* Circular white icon buttons (exact visual accent from reference) */}
+              {/* Circular white icon buttons */}
               <div className="mt-6 flex items-center gap-3">
                 <a
                   href={release.hasLiveRelease ? release.downloadUrl : '#download'}
@@ -193,7 +193,7 @@ export function InstallAndFooter({ release }: InstallAndFooterProps) {
             </div>
 
             {/* Middle column: Quick Links */}
-            <div className="md:col-span-3 md:col-start-7">
+            <div className="md:col-span-3">
               <h3 className="text-xs font-semibold tracking-wide text-white">
                 Quick links
               </h3>
@@ -227,7 +227,7 @@ export function InstallAndFooter({ release }: InstallAndFooterProps) {
             </div>
 
             {/* Right column: Release & Contact */}
-            <div className="md:col-span-3">
+            <div className="md:col-span-4">
               <h3 className="text-xs font-semibold tracking-wide text-white">
                 Release &amp; Contact
               </h3>
@@ -241,7 +241,7 @@ export function InstallAndFooter({ release }: InstallAndFooterProps) {
                 <p>
                   <a
                     href="mailto:stephanieacostales@iskolarngbayan.pup.edu.ph"
-                    className="break-all transition hover:text-[#4DB6AC]"
+                    className="transition hover:text-[#4DB6AC]"
                   >
                     stephanieacostales@iskolarngbayan.pup.edu.ph
                   </a>
